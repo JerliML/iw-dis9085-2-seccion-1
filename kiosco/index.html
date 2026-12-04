@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+	<meta name="description" content="Kiosco con los trabajos de la sección 1 de Diseño de Interfaces Web, UDP 2026.">
+	<meta name="theme-color" content="#ffffff">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="interfaces web">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<title>kiosco // interfaces web</title>
+	<link rel="manifest" href="manifest.webmanifest">
+	<link rel="icon" href="icono-192.png">
+	<link rel="apple-touch-icon" href="icono-180.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="kiosco.css">
+</head>
+<body>
+	<!-- los trabajos se leen desde ../index.html: si cambia el orden ahí, cambia aquí -->
+	<header class="barra">
+		<p>diseño de interfaces web // sección 1</p>
+		<nav class="pestanas" aria-label="Entregas">
+			<button type="button" data-lista="examen" aria-pressed="true">examen</button>
+			<button type="button" data-lista="solemne" aria-pressed="false">solemne 02</button>
+		</nav>
+	</header>
+
+	<main>
+		<p class="aviso" hidden>no se pudieron cargar los trabajos. revisa el wifi y toca para reintentar.</p>
+		<ul class="grilla" id="grilla"></ul>
+	</main>
+
+	<footer class="pie">
+		<p>Nastassja Barbieri // Janis Sepúlveda</p>
+		<p>escuela de diseño UDP // 2026</p>
+	</footer>
+
+	<section class="visor" id="visor" hidden aria-label="Sitio abierto">
+		<div class="visor-barra">
+			<button type="button" class="volver" id="volver">← volver</button>
+			<p class="visor-titulo" id="visor-titulo"></p>
+		</div>
+		<!-- sin allow-popups ni allow-top-navigation: el sitio no puede sacar a la persona del kiosco -->
+		<iframe id="marco" title="Sitio del trabajo" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe>
+	</section>
+
+	<div class="pregunta" id="pregunta" hidden>
+		<div>
+			<p class="pregunta-texto">¿sigues ahí?</p>
+			<p>volvemos al inicio en <span id="cuenta">15</span></p>
+			<button type="button" id="sigo">sigo mirando</button>
+		</div>
+	</div>
+
+	<script src="kiosco.js"></script>
+</body>
+</html>
